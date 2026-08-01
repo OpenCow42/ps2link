@@ -834,7 +834,7 @@ void pkoReset(void)
     SifExitRpc();
 
     SifIopReset(NULL, 0);
-    while (SifIopSync())
+    while (!SifIopSync())
         ;
 
     SifInitRpc(0);
